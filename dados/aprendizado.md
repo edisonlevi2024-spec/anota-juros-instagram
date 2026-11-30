@@ -3,3 +3,4 @@
 - 2026-11-26 (para 27/11): metricas.json ainda sem dados (perfil e posts nulos), então segui o rodízio do GUIA sem repetir os temas de 26/11 (caderno, cobrança no WhatsApp, duas formas de começar, 3 passos).
 - 08h = dor/benefício: vencimentos e atrasos ("Quem vence hoje?"). 19h = funcionalidade: modalidades de juros (mensal, semanal, diário, parcelado/Tabela Price). Ambos com a promoção na forma curta aprovada.
 - Quando houver métricas, comparar alcance/salvamentos de post de dor vs. post de funcionalidade.
+- 2026-11-30 (para 01/12): metricas.json ainda sem dados do perfil/posts. 08h = dor (perder o controle do saldo de cada cliente: "Quem te deve quanto, hoje?"); 19h = dúvidas frequentes (celular, sem instalar, cobrança no WhatsApp, "não emprestamos"), formato novo para testar salvamentos. Ambos com a promoção na forma curta.
