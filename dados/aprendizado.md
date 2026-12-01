@@ -4,3 +4,4 @@
 - 08h = dor/benefício: vencimentos e atrasos ("Quem vence hoje?"). 19h = funcionalidade: modalidades de juros (mensal, semanal, diário, parcelado/Tabela Price). Ambos com a promoção na forma curta aprovada.
 - Quando houver métricas, comparar alcance/salvamentos de post de dor vs. post de funcionalidade.
 - 2026-11-30 (para 01/12): metricas.json ainda sem dados do perfil/posts. 08h = dor (perder o controle do saldo de cada cliente: "Quem te deve quanto, hoje?"); 19h = dúvidas frequentes (celular, sem instalar, cobrança no WhatsApp, "não emprestamos"), formato novo para testar salvamentos. Ambos com a promoção na forma curta.
+- 2026-12-01 (para 02/12): metricas.json segue sem dados (perfil/posts nulos). 08h = dor (juros calculados errado: "Errou nos juros? Quem perde é você."), layout novo em duas colunas calculadora × sistema; 19h = funcionalidade (relatórios: "Quanto entrou este mês?") com resumo em dados de exemplo. Ambos com a promoção na forma curta.
