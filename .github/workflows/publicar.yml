@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3 # se o GitHub travar aqui, a próxima chamada assume
         with:
           ref: main
       - name: Identidade do robô
