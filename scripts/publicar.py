@@ -164,6 +164,21 @@ def conferir_no_instagram(token, info, desde=None):
     return next((m for m in itens if normal(m.get("caption"))[:90] == alvo), None)
 
 
+def conferir_conta(token):
+    if not token:
+        raise Falha("Segredo IG_TOKEN vazio.")
+    if chamar("GET", IG_ID, {"fields": "username"}, token).get("username") != IG_USUARIO:
+        raise Falha("A chave não corresponde ao @anotajuros; publicação bloqueada.")
+
+
+def falhou(peca, erro, forcado=False):
+    print(f"ERRO em {peca}: {erro}")
+    nova = saude(False, peca, erro)
+    if nova:
+        salvar(f"Falha: {peca}")
+    return 1 if nova or forcado else 0  # um e-mail por problema, não um por chamada
+
+
 def publicar(horario, dia, token):
     tipo = GRADE[horario][0]
     peca = f"{dia}/{horario}-{tipo}"
@@ -192,8 +207,7 @@ def publicar(horario, dia, token):
         print(f"{peca} repete {repetida['peca']}; bloqueada.")
         return 0
 
-    if chamar("GET", IG_ID, {"fields": "username"}, token).get("username") != IG_USUARIO:
-        raise Falha("A chave não corresponde ao @anotajuros; publicação bloqueada.")
+    conferir_conta(token)
 
     def concluir(m):
         registrar({"peca": peca, "status": "publicado", "tipo": tipo, "media_id": m.get("id"), "link": m.get("permalink"),
@@ -266,6 +280,14 @@ def main():
             return 0
         horario, espera = alvo
         if espera:
+            # Chave ruim se descobre agora, não na hora de publicar (e o GitHub só relê a chave em outra execução).
+            peca = f"{agora():%Y-%m-%d}/{horario}-{GRADE[horario][0]}"
+            try:
+                conferir_conta(token)
+            except RespostaIncerta:
+                pass
+            except Falha as e:
+                return falhou(peca, str(e))
             print(f"Espero {espera:.0f} min até {horario[:2]}h{horario[2:]}.", flush=True)
             time.sleep(max(0, (hora(agora().strftime("%Y-%m-%d"), horario) - agora()).total_seconds()) + 2)
         if not SEM_GIT:
@@ -276,16 +298,9 @@ def main():
     dia = agora().strftime("%Y-%m-%d")
     peca = f"{dia}/{horario}-{GRADE[horario][0]}"
     try:
-        if not token:
-            raise Falha("Segredo IG_TOKEN vazio.")
         return publicar(horario, dia, token)
     except (Falha, KeyError) as e:
-        erro = str(e)
-        print(f"ERRO em {peca}: {erro}")
-        nova = saude(False, peca, erro)
-        if nova:
-            salvar(f"Falha: {peca}")
-        return 1 if nova or forcado else 0  # um e-mail por problema, não um por chamada
+        return falhou(peca, str(e), bool(forcado))
 
 
 if __name__ == "__main__":
