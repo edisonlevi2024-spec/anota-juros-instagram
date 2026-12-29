@@ -1,0 +1,24 @@
+/* Identidade oficial do @anotajuros: preto e dourado (aprovada pelo dono em 29/12/2026) */
+@font-face{font-family:Sora;font-weight:700;src:url(fontes/sora-latin-700-normal.woff2)}
+@font-face{font-family:Sora;font-weight:800;src:url(fontes/sora-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fontes/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fontes/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fontes/inter-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--preto:#0b0b0b;--branco:#fff;--ouro:#e0bc4f;--ouro-forte:#d4af37;--sobre-ouro:#17130a;--cartao:#161512;--linha:#37321f;--apoio:#c9c4b6;--discreto:#8f8a7c}
+body{position:relative;width:1080px;height:1350px;background:var(--preto);color:var(--branco);font-family:Inter,sans-serif;overflow:hidden}
+body.story{height:1920px}
+/* arte de fundo dourado, para alternar no feed (no máximo 1 a cada 3) */
+body.dourado{background:var(--ouro-forte);color:var(--sobre-ouro);--ouro:#17130a;--apoio:#2b2410}
+h1{position:absolute;left:64px;top:60px;width:952px;font:800 90px/98px Sora;letter-spacing:-3px}
+.o{color:var(--ouro)} .n{white-space:nowrap}
+.cartao{position:absolute;left:64px;width:952px;background:var(--cartao);border:2px solid var(--linha);border-radius:40px;padding:36px 44px;color:#fff;--ouro:#e0bc4f;--apoio:#c9c4b6}
+.t{font:700 38px Sora} .ex{font-size:26px;font-weight:500;color:var(--discreto)}
+.lin{display:flex;align-items:center;justify-content:space-between}
+.val{font:800 54px Sora;color:#e0bc4f}
+.pe{position:absolute;left:64px;bottom:58px;width:720px;display:flex;flex-direction:column;gap:14px;font-size:38px;line-height:48px;font-weight:700}
+.pe small{font-size:26px;line-height:32px;font-weight:500;color:var(--apoio)}
+.logo{position:absolute;right:60px;bottom:44px;width:210px}
+.story .logo{left:60px;top:250px;width:250px} .story h1{top:446px}
+.cta{position:absolute;left:64px;width:952px;background:var(--ouro-forte);color:var(--sobre-ouro);border-radius:28px;padding:28px;text-align:center;font:700 42px Sora}
+.nota{position:absolute;left:64px;width:952px;text-align:center;font-size:29px;font-weight:500;color:var(--apoio)}

@@ -8,11 +8,11 @@ Este guia orienta a criação diária automática. Siga à risca.
 - **Não fazemos empréstimos.** Toda peça e toda legenda deixam isso claro (rodapé da arte + linha na legenda).
 - Site/cadastro: link na bio (https://edison-loans-hq.lovable.app).
 
-## Promoções vigentes (só divulgar assim, como DUAS OPÇÕES — decisão do dono em 26/11/2026)
-- Opção 1: teste grátis de 7 dias; depois, R$ 19,90 por mês.
-- Opção 2: começar já, sem teste, com o 1º mês por R$ 9,90; depois, R$ 19,90 por mês.
-- NUNCA escrever "7 dias grátis E 1º mês por R$ 9,90" como se fossem juntos: o sistema não junta as duas.
-- Forma curta aprovada: "Teste 7 dias grátis ou comece já por R$ 9,90 no 1º mês".
+## Oferta vigente (regra do sistema, confirmada em 28/12/2026)
+- Teste grátis por 7 dias, sem cartão.
+- Quem assina durante o teste paga R$ 9,90 no 1º mês. Depois, R$ 19,90 por mês.
+- Texto padrão da legenda: "Teste grátis por 7 dias. Assinando durante o teste, o 1º mês sai por R$ 9,90. Depois, R$ 19,90 por mês."
+- Na arte, no máximo "Teste grátis por 7 dias". A oferta não precisa estar em toda arte de feed.
 Se o dono avisar que mudou, atualize aqui antes de usar.
 
 ## Público
@@ -24,28 +24,34 @@ Pessoas que emprestam dinheiro (pequenos credores, quem empresta para conhecidos
 - Nunca prometer ganhos, aprovação de crédito ou "dinheiro fácil".
 - Não usar termos como "agiota". Tom profissional, direto e respeitoso.
 - Demonstrações do sistema: usar dados fictícios e indicar "dados de exemplo".
-- Não repetir títulos ou artes dos últimos 14 dias (consultar registro/publicados.jsonl e fila/).
+- Não repetir títulos, artes ou ganchos dos últimos 30 dias (consultar registro/publicados.jsonl e fila/).
 - Nunca alterar, apagar ou republicar posts antigos.
 
-## Identidade visual (aprovada pelo dono em 26/11/2026)
-- Fundo preto (#050505) com pauta de caderno discreta e margem verde (classes .pauta e .margem do modelos/base.css).
-- Títulos grandes em branco (#F7F4EC), destaques em dourado (#F2C14E, classe .ouro), verde (#25D366) para confirmações e "grátis".
-- Fonte: Inter Display (pesos 600–900). Logo oficial: modelos/anota-juros-logo.png.
+## Identidade visual oficial: PRETO E DOURADO (aprovada pelo dono em 29/12/2026)
+- Sempre com modelos/identidade.css (cores, fontes Sora e Inter, cartão, rodapé). Não usar verde, exceto o que já vem no logo.
+- Fundo preto como padrão. Fundo dourado (`<body class="dourado">`) no máximo 1 a cada 3 posts, para o perfil alternar.
+- Uma ideia por arte: título grande e curto (até 9 palavras), um visual que prova a ideia (calendário, tabela, lista, conversa, número grande) e o rodapé.
+- Exemplos aprovados: fontes/2026-12-29/ (0900-feed, 1200-story, 1700-feed). Copie a estrutura e troque o visual; não repita o mesmo visual em 7 dias.
+- Números de demonstração sempre com "dados de exemplo" ou "exemplo", e com a conta conferida por cálculo.
 - Rodapé em toda arte: "Não fazemos empréstimos. Somos um sistema de gestão."
-- Feed: 1080×1350 (4:5). Story: 1080×1920 (9:16), com conteúdo importante entre y=250 e y=1650.
-- Exemplos aprovados: modelos/exemplo-feed.html e modelos/exemplo-story.html.
+- Feed 1080×1350. Story 1080×1920, com tudo o que importa entre y=250 e y=1690.
+- Capas de Reels e de destaques seguem as mesmas cores e fontes.
 
-## Grade diária (horário de Brasília)
-| Horário | Tipo | Arquivo na fila |
+## Grade diária (horário de Brasília, decisão do dono em 29/12/2026)
+| Horário | Tipo | Arquivos na fila |
 |---|---|---|
-| 08:00 | Feed | fila/AAAA-MM-DD/0800-feed.jpg + .json |
-| 19:00 | Feed | fila/AAAA-MM-DD/1900-feed.jpg + .json |
+| 09:00 | Feed | fila/AAAA-MM-DD/0900-feed.jpg + .json |
+| 12:00 | Story | fila/AAAA-MM-DD/1200-story.jpg + .json |
+| 17:00 | Feed | fila/AAAA-MM-DD/1700-feed.jpg + .json |
 
-2 posts no feed por dia, sem stories (decisão do dono em 26/11/2026): com poucos seguidores, stories quase não têm alcance; o feed fica no perfil, aparece em hashtags e no Explorar. Voltar a incluir stories quando o perfil passar de ~100 seguidores (avisar o dono). Os horários 13:00 e 16:00 continuam na automação, mas só publicam se houver peça.
+O publicador tem limite de 2 posts e 1 story por dia e recusa título ou imagem repetidos.
+Arquivo PAUSAR na raiz do repositório para tudo; apagar o arquivo volta.
 
 ## Temas para variar (rodízio)
 Dores do caderno/planilha; funcionalidade específica (cobrança no WhatsApp, atrasos, juros mensal/semanal/diário, parcelado, Tabela Price, relatórios, recibos, Pix); passo a passo de uso; dúvidas frequentes (é seguro? funciona no celular? preciso instalar?); promoção vigente; dica de organização para quem empresta; bastidores/novidades do sistema (só o que for real).
-Stories: enquete visual (sem figurinha), "você sabia?", contagem da promoção, chamada para o link da bio, prova visual de tela com dados de exemplo.
+Stories: lista para conferir, pergunta de um toque, "você sabia?", passo a passo curto, prova visual de tela com dados de exemplo.
+Distribuição da semana: cerca de metade ensina algo útil mesmo para quem não assina (é o que faz salvar e compartilhar), um terço mostra o sistema resolvendo uma dor, e o resto é oferta. No máximo 2 posts de oferta por semana.
+As artes de novembro e dezembro em fila/ (0800 e 1900) não foram publicadas: os temas podem ser reaproveitados, refeitos na identidade nova.
 
 ## Legendas do feed
 Gancho na 1ª linha; 3–6 linhas de valor; chamada clara ("Toque no link da bio"); linha "⚠️ Não fazemos empréstimos..."; 8–12 hashtags relevantes em português (#anotajuros sempre).

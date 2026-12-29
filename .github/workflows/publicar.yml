@@ -1,20 +1,15 @@
 name: Publicar no Instagram
 
+# Grade (Brasília): 09h post, 12h story, 17h post.
+# O agendador do GitHub atrasa, às vezes horas. A rotina é chamada muitas vezes, chega antes e espera
+# o horário certo dentro do script. As chamadas que sobram terminam em segundos.
 on:
   schedule:
-    # Horário de Brasília (UTC−3): 08h e 19h (feed); 13h e 16h opcionais, todos os dias.
-    # Minuto 3 para fugir do pico do agendador do GitHub no minuto 0.
-    - cron: "3 11 * * *"
-    - cron: "3 16 * * *"
-    - cron: "3 19 * * *"
-    - cron: "3 22 * * *"
+    - cron: "7,22,37,52 9-22 * * *" # 06:07 às 19:52 em Brasília
   workflow_dispatch:
     inputs:
       horario:
-        description: "Forçar horário (0800, 1300, 1600 ou 1900). Vazio = horário atual."
-        required: false
-      dia:
-        description: "Forçar dia (AAAA-MM-DD). Vazio = hoje."
+        description: "Publicar agora a peça de hoje: 0900, 1200 ou 1700. Vazio = modo automático."
         required: false
 
 permissions:
@@ -27,26 +22,17 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Identidade do robô
+        run: |
+          git config user.name "anota-juros-bot"
+          git config user.email "bot@users.noreply.github.com"
       - name: Publicar a peça do horário
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           HORARIO_FORCADO: ${{ github.event.inputs.horario }}
-          DIA_FORCADO: ${{ github.event.inputs.dia }}
-        run: python3 scripts/publicar.py
-      - name: Atualizar métricas
-        if: always()
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: python3 scripts/metricas.py || true
-      - name: Salvar registro e métricas
-        if: always()
-        run: |
-          git config user.name "anota-juros-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add registro dados
-          git diff --cached --quiet || git commit -m "Registro de publicação $(date -u +%FT%TZ)"
-          git pull --rebase --autostash -q origin main || true
-          git push -q || true
+        run: python3 -u scripts/publicar.py
