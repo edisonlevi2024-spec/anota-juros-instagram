@@ -1,6 +1,6 @@
 {
  "ok": false,
- "peca": "2026-12-31/1700-feed",
+ "peca": "2027-01-01/1200-story",
  "erro": "Meta recusou (190): Error validating access token: The session is invalid because the user logged out.",
- "em": "2026-12-31T19:38:59.668867-03:00"
+ "em": "2027-01-01T14:17:29.875336-03:00"
 }
